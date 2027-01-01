@@ -1,4 +1,4 @@
-# SAARTHI / AgriRoute — AI-Powered Agricultural Supply-Chain Intelligence
+# SAARTHI / AgriRoute: AI-Powered Agricultural Supply-Chain Intelligence
 
 > **5-Model AI/ML Stack · FastAPI v2 · Next.js 16 · MapLibre GL · PyTorch · FAISS**
 > Built to reduce post-harvest food wastage across India's 15 ICAR agro-climatic zones by connecting semantic crop sourcing, LSTM yield forecasting, zone-level food-security alerts, biological spoilage kinetics, and spoilage-aware multimodal road+rail routing.
