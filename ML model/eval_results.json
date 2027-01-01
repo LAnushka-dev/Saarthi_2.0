@@ -1,0 +1,602 @@
+{
+  "model1": {
+    "backend": "tfidf + faiss-ip",
+    "total_queries": 36,
+    "in_domain_queries": 31,
+    "ood_queries": 5,
+    "ablation": [
+      {
+        "config": "v1: Keyword only (original baseline)",
+        "recall_at_1": 0.516,
+        "recall_at_3": 0.645,
+        "mrr": 0.587,
+        "english_r3": 1.0,
+        "hinglish_r3": 0.6,
+        "paraphrase_r3": 0.444,
+        "seasonal_r3": 0.5,
+        "ood_hallucination_rate": 1.0,
+        "avg_latency_ms": 0.21,
+        "failures": [
+          {
+            "cat": "hinglish",
+            "q": "sasta pyaaz Nashik se kab milega",
+            "expected": [
+              "onion",
+              "Maharashtra"
+            ],
+            "got_top3": [
+              [
+                "wheat",
+                "Punjab"
+              ],
+              [
+                "wheat",
+                "Haryana"
+              ],
+              [
+                "wheat",
+                "Madhya Pradesh"
+              ]
+            ]
+          },
+          {
+            "cat": "hinglish",
+            "q": "kela Jalgaon export variety",
+            "expected": [
+              "banana",
+              "Maharashtra"
+            ],
+            "got_top3": [
+              [
+                "tomato",
+                "Andhra Pradesh"
+              ],
+              [
+                "potato",
+                "Uttar Pradesh"
+              ],
+              [
+                "potato",
+                "West Bengal"
+              ]
+            ]
+          },
+          {
+            "cat": "hinglish",
+            "q": "lal mirch Andhra bazaar",
+            "expected": [
+              "chilli",
+              "Andhra Pradesh"
+            ],
+            "got_top3": [
+              [
+                "wheat",
+                "Madhya Pradesh"
+              ],
+              [
+                "tomato",
+                "Andhra Pradesh"
+              ],
+              [
+                "onion",
+                "Maharashtra"
+              ]
+            ]
+          },
+          {
+            "cat": "hinglish",
+            "q": "seb Shimla urgent supply",
+            "expected": [
+              "apple",
+              "Himachal Pradesh"
+            ],
+            "got_top3": [
+              [
+                "tomato",
+                "Karnataka"
+              ],
+              [
+                "tomato",
+                "Maharashtra"
+              ],
+              [
+                "banana",
+                "Kerala"
+              ]
+            ]
+          },
+          {
+            "cat": "paraphrase",
+            "q": "world largest red spice trading yard",
+            "expected": [
+              "chilli",
+              "Andhra Pradesh"
+            ],
+            "got_top3": [
+              [
+                "wheat",
+                "Madhya Pradesh"
+              ],
+              [
+                "tomato",
+                "Andhra Pradesh"
+              ],
+              [
+                "onion",
+                "Maharashtra"
+              ]
+            ]
+          },
+          {
+            "cat": "paraphrase",
+            "q": "GI tagged citrus central India",
+            "expected": [
+              "orange",
+              "Maharashtra"
+            ],
+            "got_top3": [
+              [
+                "rice",
+                "West Bengal"
+              ],
+              [
+                "rice",
+                "Andhra Pradesh"
+              ],
+              [
+                "rice",
+                "Chhattisgarh"
+              ]
+            ]
+          },
+          {
+            "cat": "paraphrase",
+            "q": "Hapus fruit Ratnagiri export",
+            "expected": [
+              "mango",
+              "Maharashtra"
+            ],
+            "got_top3": [
+              [
+                "wheat",
+                "Punjab"
+              ],
+              [
+                "wheat",
+                "Haryana"
+              ],
+              [
+                "wheat",
+                "Madhya Pradesh"
+              ]
+            ]
+          },
+          {
+            "cat": "paraphrase",
+            "q": "highest curcumin spice Nizamabad",
+            "expected": [
+              "turmeric",
+              "Telangana"
+            ],
+            "got_top3": [
+              [
+                "tomato",
+                "Andhra Pradesh"
+              ],
+              [
+                "potato",
+                "Uttar Pradesh"
+              ],
+              [
+                "potato",
+                "West Bengal"
+              ]
+            ]
+          },
+          {
+            "cat": "paraphrase",
+            "q": "pearl millet drought resilient western dry",
+            "expected": [
+              "bajra",
+              "Rajasthan"
+            ],
+            "got_top3": [
+              [
+                "tomato",
+                "Karnataka"
+              ],
+              [
+                "tomato",
+                "Maharashtra"
+              ],
+              [
+                "banana",
+                "Kerala"
+              ]
+            ]
+          },
+          {
+            "cat": "seasonal",
+            "q": "Alwar Bharatpur rabi oilseed",
+            "expected": [
+              "mustard",
+              "Rajasthan"
+            ],
+            "got_top3": [
+              [
+                "wheat",
+                "Madhya Pradesh"
+              ],
+              [
+                "tomato",
+                "Andhra Pradesh"
+              ],
+              [
+                "onion",
+                "Maharashtra"
+              ]
+            ]
+          },
+          {
+            "cat": "seasonal",
+            "q": "Junagadh Rajkot oilseed kharif",
+            "expected": [
+              "groundnut",
+              "Gujarat"
+            ],
+            "got_top3": [
+              [
+                "basmati rice",
+                "Punjab"
+              ],
+              [
+                "basmati rice",
+                "Haryana"
+              ],
+              [
+                "tomato",
+                "Karnataka"
+              ]
+            ]
+          }
+        ],
+        "ood_fps": [
+          {
+            "q": "salmon fish Norway wholesale price",
+            "hallucinated": [
+              "rice",
+              "West Bengal"
+            ]
+          },
+          {
+            "q": "coffee beans Brazil shipping",
+            "hallucinated": [
+              "tomato",
+              "Himachal Pradesh"
+            ]
+          },
+          {
+            "q": "fresh avocado Mexico import",
+            "hallucinated": [
+              "tomato",
+              "Maharashtra"
+            ]
+          },
+          {
+            "q": "bitcoin ethereum price forecast",
+            "hallucinated": [
+              "rice",
+              "Andhra Pradesh"
+            ]
+          },
+          {
+            "q": "laptop gpu discount sale",
+            "hallucinated": [
+              "basmati rice",
+              "Punjab"
+            ]
+          }
+        ]
+      },
+      {
+        "config": "v2: Keyword + Hinglish NLP",
+        "recall_at_1": 0.71,
+        "recall_at_3": 0.742,
+        "mrr": 0.726,
+        "english_r3": 1.0,
+        "hinglish_r3": 1.0,
+        "paraphrase_r3": 0.222,
+        "seasonal_r3": 0.75,
+        "ood_hallucination_rate": 0.0,
+        "avg_latency_ms": 2.97,
+        "failures": [
+          {
+            "cat": "paraphrase",
+            "q": "world largest red spice trading yard",
+            "expected": [
+              "chilli",
+              "Andhra Pradesh"
+            ],
+            "got_top3": []
+          },
+          {
+            "cat": "paraphrase",
+            "q": "GI tagged citrus central India",
+            "expected": [
+              "orange",
+              "Maharashtra"
+            ],
+            "got_top3": []
+          },
+          {
+            "cat": "paraphrase",
+            "q": "Hapus fruit Ratnagiri export",
+            "expected": [
+              "mango",
+              "Maharashtra"
+            ],
+            "got_top3": []
+          },
+          {
+            "cat": "paraphrase",
+            "q": "highest curcumin spice Nizamabad",
+            "expected": [
+              "turmeric",
+              "Telangana"
+            ],
+            "got_top3": []
+          },
+          {
+            "cat": "paraphrase",
+            "q": "Sharbati Malwa premium grain",
+            "expected": [
+              "wheat",
+              "Madhya Pradesh"
+            ],
+            "got_top3": []
+          },
+          {
+            "cat": "paraphrase",
+            "q": "pearl millet drought resilient western dry",
+            "expected": [
+              "bajra",
+              "Rajasthan"
+            ],
+            "got_top3": []
+          },
+          {
+            "cat": "paraphrase",
+            "q": "Gobindobhog aromatic eastern staple",
+            "expected": [
+              "rice",
+              "West Bengal"
+            ],
+            "got_top3": []
+          },
+          {
+            "cat": "seasonal",
+            "q": "Alwar Bharatpur rabi oilseed",
+            "expected": [
+              "mustard",
+              "Rajasthan"
+            ],
+            "got_top3": [
+              [
+                "wheat",
+                "Madhya Pradesh"
+              ],
+              [
+                "tomato",
+                "Andhra Pradesh"
+              ],
+              [
+                "onion",
+                "Maharashtra"
+              ]
+            ]
+          }
+        ],
+        "ood_fps": []
+      },
+      {
+        "config": "v3: Hybrid FAISS (no OOD gate)",
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mrr": 1.0,
+        "english_r3": 1.0,
+        "hinglish_r3": 1.0,
+        "paraphrase_r3": 1.0,
+        "seasonal_r3": 1.0,
+        "ood_hallucination_rate": 1.0,
+        "avg_latency_ms": 4.14,
+        "failures": [],
+        "ood_fps": [
+          {
+            "q": "salmon fish Norway wholesale price",
+            "hallucinated": [
+              "basmati rice",
+              "Punjab"
+            ]
+          },
+          {
+            "q": "coffee beans Brazil shipping",
+            "hallucinated": [
+              "basmati rice",
+              "Punjab"
+            ]
+          },
+          {
+            "q": "fresh avocado Mexico import",
+            "hallucinated": [
+              "basmati rice",
+              "Punjab"
+            ]
+          },
+          {
+            "q": "bitcoin ethereum price forecast",
+            "hallucinated": [
+              "basmati rice",
+              "Punjab"
+            ]
+          },
+          {
+            "q": "laptop gpu discount sale",
+            "hallucinated": [
+              "basmati rice",
+              "Punjab"
+            ]
+          }
+        ]
+      },
+      {
+        "config": "v4: Hybrid FAISS + OOD Gate (PROD)",
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mrr": 1.0,
+        "english_r3": 1.0,
+        "hinglish_r3": 1.0,
+        "paraphrase_r3": 1.0,
+        "seasonal_r3": 1.0,
+        "ood_hallucination_rate": 0.0,
+        "avg_latency_ms": 3.94,
+        "failures": [],
+        "ood_fps": []
+      }
+    ]
+  },
+  "model2": {
+    "eval_protocol": "Walk-forward expanding window, zero target leakage (held-out 2022 & 2023 across 12 series = 24 forecasts)",
+    "benchmarks_oos": [
+      {
+        "model": "naive_persistence",
+        "oos_mae_kmt": 349.2,
+        "oos_rmse_kmt": 429.2,
+        "oos_mape_pct": 4.26
+      },
+      {
+        "model": "weighted_linear",
+        "oos_mae_kmt": 190.0,
+        "oos_rmse_kmt": 289.3,
+        "oos_mape_pct": 2.63
+      },
+      {
+        "model": "ridge_multivariate",
+        "oos_mae_kmt": 176.4,
+        "oos_rmse_kmt": 255.3,
+        "oos_mape_pct": 2.37
+      },
+      {
+        "model": "pytorch_lstm_2layer",
+        "oos_mae_kmt": 300.9,
+        "oos_rmse_kmt": 396.4,
+        "oos_mape_pct": 4.26
+      },
+      {
+        "model": "adaptive_ensemble",
+        "oos_mae_kmt": 177.3,
+        "oos_rmse_kmt": 265.7,
+        "oos_mape_pct": 2.44
+      }
+    ],
+    "lstm_80ci_empirical_coverage_pct": 66.7,
+    "ensemble_80pi_empirical_coverage_pct": 87.5
+  },
+  "model3": {
+    "zones_audited": 15,
+    "punjab_v1_buggy_sufficiency_pct": 0.326,
+    "punjab_v2_fixed_sufficiency_pct": 459.1,
+    "punjab_v2_status": "SURPLUS",
+    "cotton_zero_division_fixed": true,
+    "distribution": {
+      "SURPLUS": 7,
+      "STABLE": 2,
+      "WARNING": 2,
+      "CRITICAL": 4
+    }
+  },
+  "model4": {
+    "crops_tested": 24,
+    "time_monotonicity_passed": 24,
+    "temp_monotonicity_passed": 24,
+    "banana_chilling_warning_triggered": true
+  },
+  "model5": {
+    "corridors_tested": 8,
+    "avg_cost_saved_vs_road_pct": 40.0,
+    "avg_co2_saved_vs_road_pct": 66.4,
+    "details": [
+      {
+        "corridor": "Delhi -> Mumbai",
+        "crop": "tomato",
+        "road_cost": 46200.0,
+        "mixed_cost": 24600.0,
+        "cost_saved_pct": 46.8,
+        "co2_saved_pct": 71.7,
+        "path": "Delhi -> Jaipur -> Ahmedabad -> Mumbai"
+      },
+      {
+        "corridor": "Amritsar -> Kolkata",
+        "crop": "wheat",
+        "road_cost": 67700.0,
+        "mixed_cost": 37300.0,
+        "cost_saved_pct": 44.9,
+        "co2_saved_pct": 72.1,
+        "path": "Amritsar -> Ludhiana -> Delhi -> Agra -> Kanpur -> Lucknow -> Patna -> Kolkata"
+      },
+      {
+        "corridor": "Nashik -> Delhi",
+        "crop": "onion",
+        "road_cost": 41300.0,
+        "mixed_cost": 28000.0,
+        "cost_saved_pct": 32.2,
+        "co2_saved_pct": 60.7,
+        "path": "Nashik -> Nagpur -> Delhi"
+      },
+      {
+        "corridor": "Madanapalle -> Delhi",
+        "crop": "tomato",
+        "road_cost": 75800.0,
+        "mixed_cost": 44200.0,
+        "cost_saved_pct": 41.7,
+        "co2_saved_pct": 66.4,
+        "path": "Madanapalle -> Bengaluru -> Hyderabad -> Nagpur -> Delhi"
+      },
+      {
+        "corridor": "Indore -> Chennai",
+        "crop": "soybean",
+        "road_cost": 56900.0,
+        "mixed_cost": 38100.0,
+        "cost_saved_pct": 33.0,
+        "co2_saved_pct": 60.5,
+        "path": "Indore -> Bhopal -> Nagpur -> Hyderabad -> Vijayawada -> Chennai"
+      },
+      {
+        "corridor": "Nagpur -> Kochi",
+        "crop": "orange",
+        "road_cost": 51800.0,
+        "mixed_cost": 34900.0,
+        "cost_saved_pct": 32.6,
+        "co2_saved_pct": 63.1,
+        "path": "Nagpur -> Hyderabad -> Vijayawada -> Chennai -> Kochi"
+      },
+      {
+        "corridor": "Patna -> Mumbai",
+        "crop": "potato",
+        "road_cost": 72800.0,
+        "mixed_cost": 41200.0,
+        "cost_saved_pct": 43.4,
+        "co2_saved_pct": 67.9,
+        "path": "Patna -> Kolkata -> Raipur -> Nagpur -> Mumbai"
+      },
+      {
+        "corridor": "Bengaluru -> Guwahati",
+        "crop": "banana",
+        "road_cost": 100800.0,
+        "mixed_cost": 54800.0,
+        "cost_saved_pct": 45.6,
+        "co2_saved_pct": 69.0,
+        "path": "Bengaluru -> Chennai -> Vijayawada -> Raipur -> Kolkata -> Guwahati"
+      }
+    ]
+  }
+}

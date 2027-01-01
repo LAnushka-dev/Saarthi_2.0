@@ -1,0 +1,20 @@
+# Saarthi / AgriRoute ML Models — Python dependencies
+# ===================================================
+# Core (required)
+numpy>=1.24.0
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.0.0
+scikit-learn>=1.3.0
+
+# Model 1: Dense / Vector Retrieval (Tier-1 optional, Tier-2 uses faiss + sklearn offline)
+faiss-cpu>=1.7.4
+sentence-transformers>=2.6.0
+
+# Model 2: Production Forecasting (falls back to Ridge / linear trend if absent)
+torch>=2.0.0
+
+# Utilities & testing
+pandas>=2.0.0
+httpx>=0.27.0
+pytest>=8.0.0
