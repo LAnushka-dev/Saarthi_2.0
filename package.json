@@ -1,0 +1,32 @@
+{
+  "name": "saarthi-agriroute",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack",
+    "dev:ml": "python -m uvicorn api_server:app --app-dir \"ML model\" --host 127.0.0.1 --port 8000 --reload",
+    "dev:py": "python -m streamlit run \"ML model/streamlit_app.py\" --server.address 127.0.0.1 --server.port 8501",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test:ml": "python -c \"import sys; sys.path.insert(0,'ML model/tests'); import test_models as t; [getattr(t,n)() for n in dir(t) if n.startswith('test_')]; print('ALL ML TESTS PASSED')\""
+  },
+  "dependencies": {
+    "maplibre-gl": "^5.17.0",
+    "next": "16.1.6",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-map-gl": "^8.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "autoprefixer": "^10.4.24",
+    "eslint": "^9",
+    "eslint-config-next": "16.1.6",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --surface-0: #050b07;
+  --surface-1: #0b1610;
+  --surface-2: #112218;
+  --border-subtle: rgba(52, 211, 153, 0.16);
+}
+
+html,
+body {
+  background-color: var(--surface-0);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(52, 211, 153, 0.25);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(52, 211, 153, 0.45);
+}
+
+/* Subtle glass card */
+.glass-panel {
+  background: rgba(9, 20, 14, 0.82);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(52, 211, 153, 0.16);
+}
+
+/* MapLibre attribution subtle dark styling */
+.maplibregl-ctrl-attrib {
+  background: rgba(5, 11, 7, 0.72) !important;
+  color: rgba(209, 250, 229, 0.6) !important;
+  font-size: 10px !important;
+}
+.maplibregl-ctrl-attrib a {
+  color: rgba(110, 231, 183, 0.75) !important;
+}
+
+/* Sleek range slider */
+input[type="range"] {
+  accent-color: #10b981;
+}
